@@ -1,0 +1,4 @@
+.env
+api.http
+go_lambda.zip
+bin/
