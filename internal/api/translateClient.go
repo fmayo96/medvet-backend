@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"time"
 )
 
 type Body struct {
@@ -34,7 +35,7 @@ func NewTranslateClient(url, apiKey, apiHost string) *TranslateClient {
 		Url:              url,
 		TranslateApiKey:  apiKey,
 		TranslateApiHost: apiHost,
-		client:           &http.Client{},
+		client:           &http.Client{Timeout: 5 * time.Second},
 	}
 }
 
