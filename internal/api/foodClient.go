@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 
 	"github.com/fmayo96/medvet-backend/internal/models"
 )
@@ -106,6 +107,12 @@ func (c *FoodClient) FoodById(fdcId int) (*models.Food, error) {
 	}
 	for _, nutrient := range jsonBody.FoodNutrients[1:] {
 		if nutrient.Nutrient.UnitName == "kJ" {
+			continue
+		}
+		if strings.Contains(nutrient.Nutrient.Name, ":") {
+			splitName := strings.Split(nutrient.Nutrient.Name, " ")
+			name := strings.Join(splitName[1:], " ")
+			food.Nutrients[name] = nutrient.Amount
 			continue
 		}
 		food.Nutrients[nutrient.Nutrient.Name] = nutrient.Amount

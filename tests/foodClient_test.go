@@ -7,7 +7,7 @@ import (
 	"github.com/fmayo96/medvet-backend/internal/config"
 )
 
-func TestFoodById(t *testing.T) {
+func TestFoodByIdClient(t *testing.T) {
 	cfg := config.LoadDebug()
 	c := api.NewFoodClient(cfg.UsdaBaseUrl, cfg.UsdaAPIKey)
 	c.FoodById(171413)
